@@ -1,0 +1,3 @@
+⚡ A IA 'que faz tudo' costuma falhar justamente no básico. O que realmente funciona no dia a dia de pessoas e empresas é combinar copiloto de IA + processos claros + revisão humana.
+===X_REPLY===
+📖 Leia o artigo completo: https://marcos-data-engineer.github.io/blog/posts/por-que-a-ia-que-faz-tudo-ainda-falha/

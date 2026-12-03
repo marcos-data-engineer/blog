@@ -1,0 +1,9 @@
+# Feeds RSS para coleta de pautas (1 URL por linha; linhas com # são ignoradas)
+# Adicione ou remova quantos feeds desejar sem alterar o código Python.
+
+https://www.technologyreview.com/feed/
+https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+https://techcrunch.com/category/artificial-intelligence/feed/
+https://openai.com/news/rss.xml
+https://deepmind.google/blog/rss.xml
+https://tecnoblog.net/feed/

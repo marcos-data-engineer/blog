@@ -6,7 +6,7 @@
     "nodes": [
       {
         "parameters": {
-          "content": "## 🚀 Pipeline Omnichannel: Blog → IA Local → Aprovação 1-Clique Telegram → LinkedIn & X\n1. **`publish_social_kit.py`** sonda status HTTP 200 do blog e dispara o Webhook local (`/webhook/social-approval`).\n2. **`2. Montar Kit Social & Preview`** formata o preview e monta botões inline curtos (`pub:<slug>` / `skip:<slug>`) respeitando o limite de 64 bytes da API do Telegram.\n3. **Telegram Bot** envia a notificação com os botões inline para o chat do operador.\n4. Ao clicar no botão no celular, **`5. Callback 1-Clique do Telegram`** captura a ação.\n5. **`6. Processar Callback & Carregar Rascunhos`** extrai os rascunhos de `/data/blog/_social_drafts/{slug}/` e a imagem `cover.jpg`, validando a saúde do cluster `llama.cpp :8081` (`http://host.docker.internal:8081`).\n6. **`7. Llama.cpp Refinamento Opcional`** consulta `gemma-4-26b-a4b` com custo zero.\n7. **`8A` e `8B`** disparam as postagens oficiais no LinkedIn e no X.",
+          "content": "## 🚀 Pipeline Omnichannel: Blog → IA Local → Aprovação 1-Clique Telegram → LinkedIn & X\n1. **`publish_social_kit.py`** sonda status HTTP 200 do blog e dispara o Webhook local (`/webhook/social-approval`).\n2. **`2. Montar Kit Social & Preview`** formata o preview e monta botões inline curtos (`pub:<slug>` / `skip:<slug>`) respeitando o limite de 64 bytes da API do Telegram.\n3. **Telegram Bot** envia a notificação com os botões inline para o chat do operador.\n4. Ao clicar no botão no celular, **`5. Callback 1-Clique do Telegram`** captura a ação.\n5. **`6. Processar Callback & Carregar Rascunhos`** extrai os rascunhos de `/data/blog/_social_drafts/{slug}/` e a imagem `cover.jpg`, validando a saúde do cluster `llama.cpp :8081` (`http://host.docker.internal:8081`).\n6. **`7. Llama.cpp Refinamento Opcional`** consulta `gemma-4-e4b` com custo zero.\n7. **`8A` e `8B`** disparam as postagens oficiais no LinkedIn e no X.",
           "height": 260,
           "width": 1200,
           "color": 4
@@ -151,7 +151,7 @@
           "url": "=http://host.docker.internal:8081/v1/chat/completions",
           "sendBody": true,
           "specifyBody": "json",
-          "jsonBody": "={\n  \"model\": \"gemma-4-26b-a4b\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Você é um assistente de validação e refinamento de texto para redes sociais corporativas. Se o texto estiver adequado, retorne-o exatamente como está.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify($json.linkedin.post_text) }}\n    }\n  ],\n  \"max_tokens\": 300,\n  \"chat_template_kwargs\": { \"enable_thinking\": false }\n}",
+          "jsonBody": "={\n  \"model\": \"gemma-4-e4b\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Você é um assistente de validação e refinamento de texto para redes sociais corporativas. Se o texto estiver adequado, retorne-o exatamente como está.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify($json.linkedin.post_text) }}\n    }\n  ],\n  \"max_tokens\": 300,\n  \"chat_template_kwargs\": { \"enable_thinking\": false }\n}",
           "options": {
             "timeout": 30000
           }
