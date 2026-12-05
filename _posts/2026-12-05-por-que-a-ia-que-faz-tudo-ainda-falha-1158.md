@@ -1,5 +1,6 @@
 ---
 title: "Agentes de IA em Produção: Por Que o Modelo Genérico Falha"
+slug: por-que-a-ia-que-faz-tudo-ainda-falha
 date: 2026-12-05 11:55:00 -0300
 categories: [Arquitetura de Dados, Inteligência Artificial]
 tags: [engenharia-de-dados, agentes-de-ia, arquitetura-hibrida, validacao-deterministica, governanca-de-ia, human-in-the-loop]
