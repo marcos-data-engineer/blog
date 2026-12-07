@@ -1,5 +1,6 @@
 ---
 title: "Por que a IA que faz tudo ainda falha: engenharia de agentes e limites práticos"
+slug: por-que-a-ia-que-faz-tudo-ainda-falha
 date: 2026-12-07 16:25:00 -0300
 categories: [AI, Agentes, Engenharia]
 tags: [agentes-ia, arquitetura, pydantic, llm, engenharia-de-software]
@@ -41,7 +42,7 @@ Quando times percebem que um único prompt gigante não escala, o próximo impul
 
 Cada definição de ferramenta adicionada ao prompt consome espaço nobre de atenção e aumenta a confusão semântica entre ações parecidas. Além disso, repassar históricos brutos entre etapas cria um acoplamento invisível: um comando que despeja 400 linhas de log no contexto polui todas as decisões subsequentes.
 
-Arquiteturas resilientes invertem essa lógica:
+Sistemas confiáveis invertem essa lógica:
 
 1. **Escopo mínimo por nó:** cada etapa ou subagente enxerga apenas as ferramentas e os campos estritamente necessários para sua função.
 2. **Estado externo explícito:** variáveis críticas (IDs, caminhos de arquivos, status de validação) vivem em estruturas tipadas fora do texto livre do chat.
@@ -116,4 +117,4 @@ flowchart LR
 
 Adotar esse desenho exige abrir mão da narrativa sedutora da "IA que faz tudo sozinha", mas entrega o que times de engenharia realmente precisam: previsibilidade, custo controlado, observabilidade de ponta a ponta e facilidade de manutenção.
 
-No fim das contas, a falha da IA generalista em produção raramente é uma limitação pura do modelo — é quase sempre ausência de arquitetura. Quando colocamos contratos rígidos, limites claros e verificação determinística no centro do fluxo, agentes deixam de ser demos frágeis e passam a operar como componentes confiáveis de software.
+Na prática, a falha da IA generalista em produção raramente é uma limitação pura do modelo — é quase sempre ausência de arquitetura. Quando colocamos contratos rígidos, limites claros e verificação determinística no centro do fluxo, agentes deixam de ser demos frágeis e passam a operar como componentes confiáveis de software.
