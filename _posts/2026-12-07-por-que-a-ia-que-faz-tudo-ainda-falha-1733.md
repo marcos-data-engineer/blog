@@ -1,13 +1,13 @@
 ---
-title: "Agentes de IA em Produção: Limites, Contratos e Trade-offs"
-slug: agentes-ia-producao-limites-contratos
-description: "Por que agentes autônomos falham em produção e como contratos Pydantic v2, orçamento de contexto e arquiteturas híbridas resolvem o problema."
-date: 2026-12-07 17:10:00 -0300
+title: "Por que a IA que faz tudo ainda falha em sistemas reais?"
+slug: por-que-a-ia-que-faz-tudo-ainda-falha
+description: "Por que a IA generalista falha em produção e como contratos Pydantic v2, orçamento de contexto e topologias híbridas resolvem o problema."
+date: 2026-12-07 17:34:00 -0300
 categories: [Arquitetura de IA, Agentes]
 tags: [agentes-ia, arquitetura, pydantic, mcp, engenharia-de-software]
 image:
-  path: /assets/img/posts/agentes-ia-producao-limites-contratos/cover.jpg
-  alt: "Agentes de IA em Produção: Limites, Contratos e Trade-offs"
+  path: /assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/cover.jpg
+  alt: "Por que a IA que faz tudo ainda falha em sistemas reais?"
 published: true
 hidden: true
 sitemap: false
@@ -15,14 +15,14 @@ math: true
 mermaid: true
 ---
 
-Equipes de engenharia têm colocado agentes autônomos para ler tickets, inspecionar repositórios, consultar APIs internas e aplicar correções em produção. Em protótipos curtos, o fluxo impressiona. Quando o mesmo agente enfrenta repositórios legados, permissões restritas e dependências instáveis, aparecem falhas recorrentes: loops de retentativa sem convergência, chamadas de ferramentas com argumentos inventados e edições parciais que quebram testes silenciosamente.
+A promessa de uma IA que faz tudo domina lançamentos e apresentações executivas: um único agente autônomo capaz de ler um chamado, inspecionar o repositório, consultar APIs internas, aplicar patches e colocar a correção em produção sem supervisão. Em demonstrações curtas, o fluxo impressiona. Quando essa mesma proposta enfrenta sistemas reais, com permissões restritas, integrações instáveis e regras de negócio implícitas, surgem falhas previsíveis: loops de retentativa sem convergência, chamadas de ferramentas com argumentos inventados e edições parciais que quebram testes silenciosamente.
 
 Os modelos de linguagem atuais raciocinam bem em problemas isolados. O gargalo operacional surge quando um componente probabilístico recebe controle irrestrito sobre efeitos colaterais determinísticos. Sem fronteiras rígidas de validação, isolamento de contexto e limites de execução, cada etapa adicional amplifica a incerteza do sistema inteiro.
 
-## Erro composto em cadeias longas de decisão
+## A matemática do erro composto na IA generalista
 
 <figure markdown="1">
-![Erro composto em cadeias longas de decisão de agentes autônomos]({{ '/assets/img/posts/agentes-ia-producao-limites-contratos/sec-1.jpg' | relative_url }}){ width="100%" }
+![Erro composto em cadeias longas de decisão de agentes autônomos]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-1.jpg' | relative_url }}){ width="100%" }
 <figcaption>Figura 1: Sem barreiras determinísticas entre passos, pequenas taxas de erro se acumulam rapidamente.</figcaption>
 </figure>
 
@@ -30,9 +30,9 @@ Protótipos costumam esconder esse risco porque operam em caminhos curtos. Em um
 
 Com a mesma precisão de 95% por etapa, a confiabilidade em 15 passos cai para:
 
-$$P(\text{sucesso}) = 0{,}95^{15} pprox 0{,}463 \quad (46{,}3\%)$$
+$$P(\text{sucesso}) = 0{,}95^{15} \approx 0{,}463 \quad (46{,}3\%)$$
 
-Em 20 passos, cai para $35{,}8\%$. Como destacado pela Anthropic em *Building Effective Agents* [1], fluxos previsíveis em produção raramente dependem de um único loop aberto; eles decompõem o trabalho em etapas curtas com pontos explícitos de verificação.
+Em 20 passos, desce para $35{,}8\%$. Como destacado pela Anthropic em *Building Effective Agents* [1], fluxos previsíveis em produção raramente dependem de um único loop aberto; eles decompõem o trabalho em etapas curtas com pontos explícitos de verificação.
 
 Além da queda estatística, agentes baseados em LLM falham de maneira diferente de software tradicional. Em vez de lançar uma exceção clara, o modelo tenta manter a fluidez da resposta. Três sintomas aparecem com frequência em auditorias:
 
@@ -43,7 +43,7 @@ Além da queda estatística, agentes baseados em LLM falham de maneira diferente
 ## Overhead de contexto e o custo real de catálogos MCP
 
 <figure markdown="1">
-![Poluição de contexto e sobrecarga de ferramentas na orquestração de agentes]({{ '/assets/img/posts/agentes-ia-producao-limites-contratos/sec-2.jpg' | relative_url }}){ width="100%" }
+![Poluição de contexto e sobrecarga de ferramentas na orquestração de agentes]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-2.jpg' | relative_url }}){ width="100%" }
 <figcaption>Figura 2: Expor dezenas de ferramentas simultaneamente infla o prefill e degrada a precisão de roteamento.</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ Para manter custo e latência sob controle, equipes maduras aplicam três regras
 ## Contratos de dados e validação segura de perímetro
 
 <figure markdown="1">
-![Validação de contratos tipados entre o modelo de linguagem e as ferramentas]({{ '/assets/img/posts/agentes-ia-producao-limites-contratos/sec-3.jpg' | relative_url }}){ width="100%" }
+![Validação de contratos tipados entre o modelo de linguagem e as ferramentas]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-3.jpg' | relative_url }}){ width="100%" }
 <figcaption>Figura 3: Contratos Pydantic v2 interceptam caminhos inseguros e ações destrutivas antes da execução.</figcaption>
 </figure>
 
@@ -116,7 +116,7 @@ Essa barreira captura erros estruturais antes de qualquer escrita em disco ou ch
 ## Topologia híbrida e verificação de pós-condições
 
 <figure markdown="1">
-![Topologia híbrida combinando roteamento, validação tipada e verificação pós-execução]({{ '/assets/img/posts/agentes-ia-producao-limites-contratos/sec-4.jpg' | relative_url }}){ width="100%" }
+![Topologia híbrida combinando roteamento, validação tipada e verificação pós-execução]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-4.jpg' | relative_url }}){ width="100%" }
 <figcaption>Figura 4: Topologias híbridas separam raciocínio probabilístico de validação e execução determinística.</figcaption>
 </figure>
 
