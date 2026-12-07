@@ -12,6 +12,13 @@ Thumbs.db
 keyd/
 
 # Material privado / contexto de IA / ferramentas locais (sincronizados via gdrive-sync)
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+.gemini/
+.agent/
+*.token
+*credentials*.json
 /_course_production
 _social_drafts/
 scripts/
