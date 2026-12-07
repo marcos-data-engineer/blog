@@ -5,5 +5,21 @@
   },
   "figura1.jpg": "Pollinations.ai (imagem gerada por IA)",
   "figura2.jpg": "Pollinations.ai (imagem gerada por IA)",
-  "figura3.jpg": "Pollinations.ai (imagem gerada por IA)"
+  "figura3.jpg": "Pollinations.ai (imagem gerada por IA)",
+  "sec-1.jpg": {
+    "source": "pollinations",
+    "credit": "Pollinations.ai (imagem gerada por IA)"
+  },
+  "sec-2.jpg": {
+    "source": "pollinations",
+    "credit": "Pollinations.ai (imagem gerada por IA)"
+  },
+  "sec-3.jpg": {
+    "source": "pollinations",
+    "credit": "Pollinations.ai (imagem gerada por IA)"
+  },
+  "sec-4.jpg": {
+    "source": "pollinations",
+    "credit": "Pollinations.ai (imagem gerada por IA)"
+  }
 }
