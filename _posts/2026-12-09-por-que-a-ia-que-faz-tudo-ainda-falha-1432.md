@@ -23,7 +23,7 @@ Isso não significa que a inteligência artificial atual seja fraca. Pelo contr�
 
 <figure>
 <img src="/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-1.jpg" alt="Pequenos erros acumulados em cadeia derrubam a confiabilidade de agentes autônomos" loading="lazy">
-<figcaption>Figura 1: Quando uma IA executa muitas etapas seguidas sem checagem, pequenos deslizes se multiplicam rapidamente.</figcaption>
+<figcaption>Quando uma IA executa muitas etapas seguidas sem checagem, pequenos deslizes se multiplicam rapidamente. — <em>Ilustração gerada por IA</em></figcaption>
 </figure>
 
 Pense em um estagiário brilhante que acerta 95% de tudo o que faz. Em uma tarefa simples de três passos, a chance de sair tudo perfeito é alta: cerca de 85,7%. Agora imagine entregar a esse mesmo estagiário um processo com 15 etapas seguidas sem nenhuma revisão no meio do caminho. A matemática muda rápido:
@@ -38,7 +38,7 @@ Em 20 etapas seguidas, a chance de concluir sem nenhum erro cai para 35,85%. Na 
 
 <figure>
 <img src="/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-2.jpg" alt="Excesso de ferramentas conectadas aumenta custo e confusão na escolha de ações" loading="lazy">
-<figcaption>Figura 2: Dar acesso a dezenas de sistemas ao mesmo tempo encarece a operação e aumenta a chance de a IA escolher o caminho errado.</figcaption>
+<figcaption>Dar acesso a dezenas de sistemas ao mesmo tempo encarece a operação e aumenta a chance de a IA escolher o caminho errado. — <em>Ilustração gerada por IA</em></figcaption>
 </figure>
 
 Quando um projeto de IA começa a falhar, o primeiro reflexo de muitas equipes é conectar ainda mais sistemas ao mesmo assistente: CRM, financeiro, estoque, agenda, suporte e planilhas — tudo aberto ao mesmo tempo, muitas vezes via padrões de integração como o *Model Context Protocol* (MCP) [2].
@@ -57,7 +57,7 @@ Na gestão empresarial, ninguém contrata uma única pessoa para fazer o jurídi
 
 <figure>
 <img src="/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-3.jpg" alt="Regras claras de aprovação e limites de impacto protegem operações críticas" loading="lazy">
-<figcaption>Figura 3: Em vez de perguntar se a IA tem certeza, empresas seguras definem regras objetivas para o que exige aprovação humana.</figcaption>
+<figcaption>Em vez de perguntar se a IA tem certeza, empresas seguras definem regras objetivas para o que exige aprovação humana. — <em>Ilustração gerada por IA</em></figcaption>
 </figure>
 
 Um erro frequente em projetos corporativos é pedir para a própria IA dizer o quanto está "confiante" antes de executar uma ação. O problema é que modelos de linguagem são notoriamente otimistas: eles podem responder com 95% de "certeza" enquanto cometem um erro grave.
@@ -74,7 +74,7 @@ Na prática, isso funciona em três camadas simples de governança, apoiadas por
 
 <figure>
 <img src="/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-4.jpg" alt="Fluxo híbrido combinando triagem inteligente, aprovação humana e checagem final" loading="lazy">
-<figcaption>Figura 4: O ganho real vem de combinar a velocidade da IA com regras claras e aprovação humana nos pontos críticos.</figcaption>
+<figcaption>O ganho real vem de combinar a velocidade da IA com regras claras e aprovação humana nos pontos críticos. — <em>Ilustração gerada por IA</em></figcaption>
 </figure>
 
 O caminho que entrega retorno real sobre o investimento é híbrido. A inteligência artificial assume o trabalho pesado de ler, cruzar informações, redigir e preparar decisões; regras claras de negócio garantem que nada saia dos trilhos; e pessoas entram exatamente onde o julgamento humano faz diferença.
