@@ -11,7 +11,7 @@ sitemap: false
 mermaid: true
 image:
   path: /assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/cover.jpg
-  alt: "Ilustração conceitual sobre os limites de uma única IA generalista versus uma equipe de modelos especializados"
+  alt: "Ilustração conceitual sobre os limites de uma única IA generalista versus uma equipe de modelos especializados — Ilustração gerada por IA"
 ---
 
 Imagine contratar um único funcionário para ser, ao mesmo tempo, o diretor financeiro, o advogado tributarista, o designer da marca, o analista de compras e o atendente de suporte da sua empresa. Mesmo que essa pessoa seja extraordinariamente brilhante, o desfecho é fácil de prever: ela vai custar caro demais, demorar para resolver tarefas banais e, mais cedo ou mais tarde, cometer um erro grave em uma área que exige rigor absoluto.
@@ -23,6 +23,7 @@ Na demonstração comercial, a promessa brilha. Os slides impressionam a diretor
 ## A ilusão do superfuncionário digital
 
 ![Ilustração conceitual sobre a sobrecarga de uma única IA tentando executar múltiplas funções empresariais](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-1.jpg)
+_Ilustração conceitual sobre a sobrecarga de uma única IA tentando executar múltiplas funções empresariais — Ilustração gerada por IA_
 
 Quando uma organização aposta todas as fichas em um único modelo generalista para tocar a operação inteira, ela esbarra rapidamente em três gargalos invisíveis que raramente aparecem nos testes iniciais:
 
@@ -35,6 +36,7 @@ O problema central não é falta de inteligência da tecnologia, mas um erro cl�
 ## O que realmente quebra quando a IA vai para a operação
 
 ![Visualização do contraste entre protótipo de IA e operação empresarial em escala](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-2.jpg)
+_Visualização do contraste entre protótipo de IA e operação empresarial em escala — Ilustração gerada por IA_
 
 Em projetos piloto, quase tudo parece funcionar bem porque o volume é baixo, os exemplos são escolhidos a dedo e existe um especialista olhando cada resposta antes que ela chegue ao cliente. Quando o sistema vai para o ar e passa a lidar com centenas ou milhares de interações por dia, a dinâmica muda completamente.
 
@@ -60,6 +62,7 @@ A falha não aconteceu porque a IA "ficou burra" de um dia para o outro. Ela aco
 ## Como empresas maduras estão resolvendo o problema
 
 ![Fluxo corporativo moderno com divisão inteligente de tarefas entre especialistas](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-3.jpg)
+_Fluxo corporativo moderno com divisão inteligente de tarefas entre especialistas — Ilustração gerada por IA_
 
 As organizações que realmente estão colhendo retorno financeiro consistente com inteligência artificial abandonaram a busca mítica pela "IA que faz tudo" e adotaram uma lógica que qualquer bom gestor já aplica há décadas nas suas equipes humanas: **orquestração de especialistas**.
 
