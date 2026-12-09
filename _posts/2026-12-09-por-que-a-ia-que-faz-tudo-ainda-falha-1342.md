@@ -22,7 +22,7 @@ Os modelos de linguagem atuais raciocinam bem em problemas isolados. O gargalo o
 ## A matemática do erro composto na IA generalista
 
 <figure markdown="1">
-![Erro composto em cadeias longas de decisão de agentes autônomos]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-1.jpg' | relative_url }}){ width="100%" }
+![Erro composto em cadeias longas de decisão de agentes autônomos](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-1.jpg)
 <figcaption>Figura 1: Sem barreiras determinísticas entre passos, pequenas taxas de erro se acumulam rapidamente.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Além da queda estatística, agentes baseados em LLM falham de maneira diferente
 ## Overhead de contexto e o custo real de catálogos MCP
 
 <figure markdown="1">
-![Poluição de contexto e sobrecarga de ferramentas na orquestração de agentes]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-2.jpg' | relative_url }}){ width="100%" }
+![Poluição de contexto e sobrecarga de ferramentas na orquestração de agentes](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-2.jpg)
 <figcaption>Figura 2: Expor dezenas de ferramentas simultaneamente infla o prefill e degrada a precisão de roteamento.</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ Para manter custo e latência sob controle, equipes maduras aplicam três regras
 ## Contratos de dados e validação segura de perímetro
 
 <figure markdown="1">
-![Validação de contratos tipados entre o modelo de linguagem e as ferramentas]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-3.jpg' | relative_url }}){ width="100%" }
+![Validação de contratos tipados entre o modelo de linguagem e as ferramentas](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-3.jpg)
 <figcaption>Figura 3: Contratos Pydantic v2 interceptam caminhos inseguros e ações destrutivas antes da execução.</figcaption>
 </figure>
 
@@ -116,7 +116,7 @@ Essa barreira captura erros estruturais antes de qualquer escrita em disco ou ch
 ## Topologia híbrida e verificação de pós-condições
 
 <figure markdown="1">
-![Topologia híbrida combinando roteamento, validação tipada e verificação pós-execução]({{ '/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-4.jpg' | relative_url }}){ width="100%" }
+![Topologia híbrida combinando roteamento, validação tipada e verificação pós-execução](/assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/sec-4.jpg)
 <figcaption>Figura 4: Topologias híbridas separam raciocínio probabilístico de validação e execução determinística.</figcaption>
 </figure>
 
