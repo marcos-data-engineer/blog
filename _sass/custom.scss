@@ -914,3 +914,9 @@ body {
 
 
 
+
+#topbar-wrapper { height: auto !important; }
+#topbar { flex-direction: column; height: auto !important; gap: 0.45rem; padding: 0.5rem 0; }
+#sidebar, #sidebar-trigger, #breadcrumb, #topbar-title, .pf-hamburger { display: none !important; }
+.pf-topbar-row1, .pf-topbar-row2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; }
+.pf-hero, .pf-hero-side, .pf-avatar { display: flex !important; flex-direction: column !important; }

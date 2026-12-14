@@ -3,28 +3,21 @@
 <header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
   <div
     id="topbar"
-    class="d-flex align-items-center justify-content-between px-lg-3 h-100"
+    class="d-flex flex-column h-100"
   >
-    <!-- Portfolio-style top menu (responsive with hamburger on mobile) -->
-    <a class="pf-brand notranslate" translate="no" href="{{ '/' | relative_url }}">
-      <span class="pf-brand-prompt">&gt;_</span> marcos<span class="pf-brand-accent">.blog</span>
-    </a>
-    <button
-      type="button"
-      class="pf-hamburger"
-      id="pf-hamburger"
-      aria-label="Toggle menu"
-      aria-expanded="false"
-      onclick="togglePfMenu()"
-    >
-      <i class="fas fa-bars" aria-hidden="true"></i>
-    </button>
-    <nav class="pf-nav" id="pf-nav" aria-label="Main menu">
-      <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}class="active"{% endif %}>Articles</a>
-      <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>About</a>
-      <a class="pf-nav-cta" href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener">LinkedIn <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
-      <a class="pf-nav-cta" href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
-      <a class="pf-nav-cta" href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
+    <div class="pf-topbar-row1">
+      <a class="pf-brand notranslate" translate="no" href="{{ '/' | relative_url }}">
+        <span class="pf-brand-prompt">&gt;_</span> marcos<span class="pf-brand-accent">.blog</span>
+      </a>
+      <nav class="pf-nav" id="pf-nav" aria-label="Main menu">
+        <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}class="active"{% endif %}>Articles</a>
+        <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>About</a>
+        <a class="pf-nav-cta" href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener">LinkedIn <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
+        <a class="pf-nav-cta" href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
+        <a class="pf-nav-cta" href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
+      </nav>
+    </div>
+    <div class="pf-topbar-row2">
       <div class="pf-lang-switch notranslate" translate="no" aria-label="Language selector">
         <button type="button" class="pf-lang-btn active" data-lang="en" onclick="translatePage('en')" title="English">🇺🇸 EN</button>
         <span class="pf-lang-divider" aria-hidden="true">|</span>
@@ -38,7 +31,7 @@
         <span class="pf-lang-divider" aria-hidden="true">|</span>
         <button type="button" class="pf-lang-btn" data-lang="it" onclick="translatePage('it')" title="Italiano">🇮🇹 IT</button>
       </div>
-    </nav>
+    </div>
 
     <nav id="breadcrumb" aria-label="Breadcrumb">
       {% assign paths = page.url | split: '/' %}
@@ -76,9 +69,7 @@
     <!-- endof #breadcrumb -->
 
 
-    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
-      <i class="fas fa-bars fa-fw"></i>
-    </button>
+    
 
     <div id="topbar-title">
       {% if page.layout == 'home' %}
