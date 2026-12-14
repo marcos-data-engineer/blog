@@ -7,14 +7,14 @@
   >
     <div class="pf-topbar-row1">
       <a class="pf-brand notranslate" translate="no" href="{{ '/' | relative_url }}">
-        <span class="pf-brand-prompt">&gt;_</span> marcos<span class="pf-brand-accent">.blog</span>
+        <span class="pf-brand-prompt notranslate">&gt;_</span> marcos<span class="pf-brand-accent">.blog</span>
       </a>
       <nav class="pf-nav" id="pf-nav" aria-label="Main menu">
         <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}class="active"{% endif %}>Articles</a>
         <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>About</a>
-        <a class="pf-nav-cta" href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener">LinkedIn <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
-        <a class="pf-nav-cta" href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">GitHub <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
-        <a class="pf-nav-cta" href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>
+        <a class="pf-nav-cta" href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pf-nav-cta" href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">GitHub</a>
+        <a class="pf-nav-cta" href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio</a>
       </nav>
     </div>
     <div class="pf-topbar-row2">
@@ -30,6 +30,25 @@
         <button type="button" class="pf-lang-btn" data-lang="de" onclick="translatePage('de')" title="Deutsch">🇩🇪 DE</button>
         <span class="pf-lang-divider" aria-hidden="true">|</span>
         <button type="button" class="pf-lang-btn" data-lang="it" onclick="translatePage('it')" title="Italiano">🇮🇹 IT</button>
+      </div>
+      <div class="pf-search-slot d-flex align-items-center">
+        <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
+          <i class="fas fa-search fa-fw"></i>
+        </button>
+        <search id="search" class="align-items-center ms-2 ms-lg-0">
+          <i class="fas fa-search fa-fw"></i>
+          <input
+            class="form-control"
+            id="search-input"
+            type="search"
+            aria-label="search"
+            autocomplete="off"
+            placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
+          >
+        </search>
+        <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
+          {{- site.data.locales[include.lang].search.cancel -}}
+        </button>
       </div>
     </div>
 
@@ -81,24 +100,5 @@
         {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
       {% endif %}
     </div>
-
-    <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
-      <i class="fas fa-search fa-fw"></i>
-    </button>
-
-    <search id="search" class="align-items-center ms-3 ms-lg-0">
-      <i class="fas fa-search fa-fw"></i>
-      <input
-        class="form-control"
-        id="search-input"
-        type="search"
-        aria-label="search"
-        autocomplete="off"
-        placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
-      >
-    </search>
-    <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
-      {{- site.data.locales[include.lang].search.cancel -}}
-    </button>
   </div>
 </header>

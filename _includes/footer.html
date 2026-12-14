@@ -35,11 +35,15 @@
     var isEn = (lang === 'en');
     if (isEn) {
       /* Clear googtrans cookie across all possible scopes */
-      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      document.cookie = 'googtrans=; path=/blog; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      document.cookie = 'googtrans=; domain=.github.io; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      document.cookie = 'googtrans=; domain=.marcos-data-engineer.github.io; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      document.cookie = 'googtrans=; domain=.marcos-data-engineer.github.io; path=/blog; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      var host = window.location.hostname;
+      var paths = ['/', '/blog', '/blog/'];
+      var domains = ['', host, '.' + host, '.github.io', '.marcos-data-engineer.github.io'];
+      paths.forEach(function(p) {
+        domains.forEach(function(d) {
+          var domPart = d ? '; domain=' + d : '';
+          document.cookie = 'googtrans=; path=' + p + domPart + '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        });
+      });
       var select = document.querySelector('.goog-te-combo');
       if (select) {
         select.value = 'en';

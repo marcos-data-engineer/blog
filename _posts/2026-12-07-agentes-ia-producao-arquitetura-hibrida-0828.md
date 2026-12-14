@@ -1,10 +1,10 @@
 ---
-title: "Agentes de IA em Produção: Arquitetura Híbrida e Governança"
+title: "AI Agents in Production: Hybrid Architecture and Governance"
 slug: agentes-ia-producao-arquitetura-hibrida
 date: 2026-12-07 08:25:00 -0300
-categories: [Arquitetura de Dados, Inteligência Artificial]
-tags: [engenharia-de-dados, agentes-de-ia, arquitetura-hibrida, validacao-deterministica, governanca-de-ia, human-in-the-loop]
-description: "Como projetar agentes de IA em produção separando extração probabilística, contratos Pydantic, confiança externa via logprobs e governança."
+categories: [Data Architecture, Artificial Intelligence]
+tags: [data-engineering, ai-agents, hybrid-architecture, deterministic-validation, ai-governance, human-in-the-loop]
+description: "How to design AI agents in production by separating probabilistic extraction, Pydantic contracts, external confidence via logprobs, and governance."
 author: marcos
 published: true
 hidden: true
@@ -12,34 +12,34 @@ sitemap: false
 mermaid: true
 image:
   path: /assets/img/posts/agentes-ia-producao-arquitetura-hibrida/cover.jpg
-  alt: "Diagrama conceitual em tema escuro ilustrando separação entre inferência probabilística e validação determinística"
+  alt: "Conceptual diagram in dark theme illustrating the separation between probabilistic inference and deterministic validation"
 ---
 
-Em um pipeline de contas a pagar com 15.000 faturas mensais em PDF, uma taxa de erro de 1,5% na leitura de valores líquidos gera 225 lançamentos incorretos por mês. Quando um único modelo de linguagem recebe autonomia para ler o documento, aplicar regras fiscais e acionar a API do ERP, falhas de OCR, quebras de linha e erros aritméticos acumulam-se sem barreira. Em engenharia de dados, previsibilidade depende de isolar a inferência probabilística da decisão determinística.
+In an accounts payable pipeline with 15,000 monthly PDF invoices, a 1.5% error rate in reading net values generates 225 incorrect entries per month. When a single language model is given autonomy to read the document, apply tax rules, and trigger the ERP API, OCR failures, line breaks, and arithmetic errors accumulate without a barrier. In data engineering, predictability depends on isolating probabilistic inference from deterministic decision-making.
 
-## Fronteira entre assistência e autonomia operacional
-
-<figure>
-  <img src="{{ '/assets/img/posts/agentes-ia-producao-arquitetura-hibrida/figura1.jpg' | relative_url }}" alt="Separação entre assistência com supervisão humana e autonomia operacional em sistemas de IA">
-  <figcaption>Fonte: <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">Pollinations.ai (imagem gerada por IA)</a></figcaption>
-</figure>
-
-Antes de escolher um modelo, o time precisa definir quanta autoridade cada etapa exerce sem intervenção humana. Em análise da [MIT Technology Review sobre os dois modos complementares de trabalho com IA](https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/), o critério é objetivo: avaliar se manter um humano no circuito melhora o resultado final. A separação entre **assistência** (o modelo prepara insumos e acelera decisões) e **autonomia** (o sistema executa ações ponta a ponta dentro de limites estritos) define a topologia do serviço.
-
-O erro operacional ocorre ao colapsar tarefas heterogêneas em um único agente generalista. LLMs entregam ganho real na extração de entidades em layouts variáveis e na classificação semântica. Porém, delegar ao mesmo modelo cálculos decimais exatos, checagem de duplicidade em banco relacional e validação da própria resposta multiplica o erro composto: quatro etapas autônomas com 95% de acerto individual resultam em cerca de 81,4% de confiabilidade combinada.
-
-A arquitetura híbrida divide o fluxo em estágios disjuntos. A camada probabilística lê texto não estruturado e preenche um contrato tipado; decisões com efeito colateral (aprovar, bloquear ou escalar) ficam em código determinístico, versionado e testável.
-
-## Estudo de caso: extração e validação de faturas em PDF
+## The Boundary Between Assistance and Operational Autonomy
 
 <figure>
-  <img src="{{ '/assets/img/posts/agentes-ia-producao-arquitetura-hibrida/figura2.jpg' | relative_url }}" alt="Pipeline híbrido de extração de faturas em PDF com contrato tipado e roteamento determinístico">
-  <figcaption>Fonte: <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">Pollinations.ai (imagem gerada por IA)</a></figcaption>
+  <img src="{{ '/assets/img/posts/agentes-ia-producao-arquitetura-hibrida/figura1.jpg' | relative_url }}" alt="Separation between assistance with human supervision and operational autonomy in AI systems">
+  <figcaption>Source: <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">Pollinations.ai (AI-generated image)</a></figcaption>
 </figure>
 
-Em um serviço de ingestão de faturas em PDF com layouts distintos, o modelo nunca escreve no ERP. Ele recebe o texto extraído e devolve um objeto Pydantic ancorando cada valor em um trecho literal (`source_span`).
+Before choosing a model, the team needs to define how much authority each step has without human intervention. According to the [MIT Technology Review analysis on the two complementary modes of AI work](https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/), the criterion is objective: evaluate whether keeping a human in the loop improves the final result. The separation between **assistance** (the model prepares inputs and accelerates decisions) and **autonomy** (the system executes end-to-end actions within strict limits) defines the service topology.
 
-Duas regras são obrigatórias: (1) o `BaseModel` preenchido pelo LLM **nunca** inclui confiança autodeclarada; a confiança calibrada vem externamente dos `logprobs` e entra como argumento separado no roteador; (2) como PDFs contêm quebras de linha e espaços irregulares, `source_span` é validado após normalização de whitespace (`re.sub(r"\s+", " ", text)`).
+Operational error occurs when heterogeneous tasks are collapsed into a single generalist agent. LLMs deliver real gains in entity extraction from variable layouts and semantic classification. However, delegating exact decimal calculations, duplicate checking in a relational database, and validation of the response itself to the same model multiplies the compound error: four autonomous steps with 95% individual accuracy result in about 81.4% combined reliability.
+
+The hybrid architecture divides the flow into disjoint stages. The probabilistic layer reads unstructured text and fills a typed contract; decisions with side effects (approve, block, or escalate) remain in deterministic, versioned, and testable code.
+
+## Case Study: PDF Invoice Extraction and Validation
+
+<figure>
+  <img src="{{ '/assets/img/posts/agentes-ia-producao-arquitetura-hibrida/figura2.jpg' | relative_url }}" alt="Hybrid pipeline for PDF invoice extraction with typed contract and deterministic routing">
+  <figcaption>Source: <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">Pollinations.ai (AI-generated image)</a></figcaption>
+</figure>
+
+In a PDF invoice ingestion service with distinct layouts, the model never writes to the ERP. It receives the extracted text and returns a Pydantic object anchoring each value to a literal snippet (`source_span`).
+
+Two rules are mandatory: (1) the `BaseModel` filled by the LLM **never** includes self-declared confidence; calibrated confidence comes externally from the `logprobs` and enters as a separate argument in the router; (2) because PDFs contain irregular line breaks and spacing, `source_span` is validated after whitespace normalization (`re.sub(r"\s+", " ", text)`).
 
 ```python
 import re
@@ -51,7 +51,7 @@ from pydantic import BaseModel, Field, ValidationError
 class InvoiceItem(BaseModel):
     description: str
     amount: Decimal = Field(..., gt=0)
-    source_span: str = Field(..., min_length=3, description="Trecho literal no PDF")
+    source_span: str = Field(..., min_length=3, description="Literal snippet from PDF")
 
 
 class ExtractedInvoice(BaseModel):
@@ -64,14 +64,14 @@ class ExtractedInvoice(BaseModel):
 
 def normalize_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
-
+```
 
 def extract_with_retry(
     raw_pdf_text: str,
     call_llm: Callable[[str], tuple[str, float]],
     max_retries: int = 2,
 ) -> tuple[ExtractedInvoice, float]:
-    prompt = f"Extraia os dados da fatura em JSON estrito:\n{raw_pdf_text}"
+    prompt = f"Extract the invoice data in strict JSON:\n{raw_pdf_text}"
     last_error: ValidationError | None = None
 
     for attempt in range(max_retries + 1):
@@ -84,11 +84,11 @@ def extract_with_retry(
             if attempt == max_retries:
                 break
             prompt = (
-                f"Corrija o JSON anterior com base neste erro de schema:\n"
-                f"{exc.json()}\nDocumento original:\n{raw_pdf_text}"
+                f"Correct the previous JSON based on this schema error:\n"
+                f"{exc.json()}\nOriginal document:\n{raw_pdf_text}"
             )
 
-    raise RuntimeError(f"Extração falhou após {max_retries} retries: {last_error}")
+    raise RuntimeError(f"Extraction failed after {max_retries} retries: {last_error}")
 
 
 def route_invoice(
@@ -113,45 +113,44 @@ def route_invoice(
     if calibrated_confidence < 0.92:
         return "HITL_REVIEW"
     return "APPROVE"
-```
 
-O controle opera em três barreiras antes de qualquer escrita em produção:
+The control operates on three barriers before any production write:
 
-1. **Validação estrutural com retry limitado:** falhas de tipo (`Decimal`) ou CNPJ (`pattern`) disparam no máximo 2 tentativas injetando o `ValidationError` serializado; acima disso, o job vai para fila de exceção.
-2. **Ancoragem normalizada:** `total_source_span` e o `source_span` de cada item precisam existir no texto normalizado do PDF, barrando valores inventados.
-3. **Roteamento determinístico:** duplicidade gera `BLOCK`; divergência acima de R$ 0,01 ou `calibrated_confidence` abaixo de `0.92` desvia para `HITL_REVIEW`.
+1. **Structural validation with limited retry:** Type failures (`Decimal`) or CNPJ (`pattern`) trigger a maximum of 2 attempts by injecting the serialized `ValidationError`; beyond that, the job goes to the exception queue.
+2. **Normalized anchoring:** `total_source_span` and the `source_span` of each item must exist in the normalized PDF text, blocking invented values.
+3. **Deterministic routing:** Duplication generates `BLOCK`; divergence greater than R$ 0.01 or `calibrated_confidence` below `0.92` routes to `HITL_REVIEW`.
 
 ```mermaid
 flowchart LR
-    A[PDF da Fatura] --> B[Extrator LLM com Schema]
-    B --> C{Validação Pydantic}
-    C -- ValidationError até 2x --> D[Retry com Erro Injetado]
+    A[Invoice PDF] --> B[LLM Extractor with Schema]
+    B --> C{Pydantic Validation}
+    C -- ValidationError up to 2x --> D[Retry with Injected Error]
     D --> B
-    C -- Válido + Logprobs --> E{Checagem Determinística}
-    E -- Duplicado --> F[BLOCK]
-    E -- Soma/Evidência/Confiança --> G[Fila HITL]
-    E -- Consistente e Conf >= 0.92 --> H[Aprovação Automática]
+    C -- Valid + Logprobs --> E{Deterministic Check}
+    E -- Duplicated --> F[BLOCK]
+    E -- Sum/Evidence/Confidence --> G[HITL Queue]
+    E -- Consistent and Conf >= 0.92 --> H[Automatic Approval]
 ```
 
-## Trade-offs de produção, calibração e governança no blueprint
+## Production trade-offs, calibration, and governance in the blueprint
 
 <figure>
-  <img src="{{ '/assets/img/posts/agentes-ia-producao-arquitetura-hibrida/figura3.jpg' | relative_url }}" alt="Camada de governança, métricas de latência e trilha de auditoria em sistemas de IA em escala">
-  <figcaption>Fonte: <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">Pollinations.ai (imagem gerada por IA)</a></figcaption>
+  <img src="{{ '/assets/img/posts/agentes-ia-producao-arquitetura-hibrida/figura3.jpg' | relative_url }}" alt="Governance layer, latency metrics, and audit trail in scaled AI systems">
+  <figcaption>Source: <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">Pollinations.ai (AI-generated image)</a></figcaption>
 </figure>
 
-Validação estrita traz custos de latência, computação e operação humana que entram na conta desde o desenho inicial. Em [análise da MIT Technology Review sobre governança de IA em escala](https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/), destaca-se que sistemas de IA tornam-se confiáveis quando os controles operacionais nascem no *blueprint* da arquitetura, e não como remendos após incidentes.
+Strict validation brings costs in latency, computation, and human operation that must be accounted for from the initial design. In [MIT Technology Review's analysis on AI governance at scale](https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/), it is highlighted that AI systems become trustworthy when operational controls are born in the architecture's *blueprint*, not as patches after incidents.
 
-| Mecanismo | Benefício Principal | Custo Operacional | Mitigação Recomendada |
+| Mechanism | Primary Benefit | Operational Cost | Recommended Mitigation |
 | :--- | :--- | :--- | :--- |
-| Constrained decoding | Garante JSON válido | Aumenta latência inicial | Cache de gramática |
-| Retries automáticos | Recupera erros pontuais | Eleva consumo tokens | Limite de 2 tentativas |
-| Confiança externa | Calibra risco real | Exige base rotulada | Regressão sobre logprobs |
-| Revisão HITL | Bloqueia erro crítico | Custo hora analista | Roteamento por limiar |
+| Constrained decoding | Ensures valid JSON | Increases initial latency | Grammar caching |
+| Automatic retries | Recovers from transient errors | Increases token consumption | Limit to 2 attempts |
+| External confidence | Calibrates real risk | Requires labeled base | Regression on logprobs |
+| HITL Review | Blocks critical errors | Analyst hourly cost | Threshold routing |
 
-Constrained decoding adiciona entre 30 ms e 180 ms na primeira geração sem cache de gramática, mas evita retries completos que custam de 1,5x a 3x mais tokens. Já a calibração externa exige rigor: pedir ao modelo sua própria confiança no JSON concentra scores artificialmente entre `0.90` e `0.99`. Em produção, combine `logprobs` médios dos tokens críticos, taxa de aprovação determinística e recalibração periódica (Platt scaling ou regressão isotônica) sobre amostra auditada.
+Constrained decoding adds between 30 ms and 180 ms to the first generation without grammar caching, but it avoids full retries that cost 1.5x to 3x more tokens. External calibration requires rigor: asking the model for its own confidence in the JSON artificially concentrates scores between `0.90` and `0.99`. In production, combine average `logprobs` of critical tokens, deterministic acceptance rate, and periodic recalibration (Platt scaling or isotonic regression) on an audited sample.
 
-Para manter auditoria contínua sem travar o produto, toda execução persiste um registro mínimo antes de qualquer efeito colateral:
+To maintain continuous auditing without blocking the product, every execution persists a minimum log before any side effects:
 
 ```json
 {
@@ -164,20 +163,20 @@ Para manter auditoria contínua sem travar o produto, toda execução persiste u
 }
 ```
 
-Esses seis campos permitem rastrear regressões ao trocar de modelo, medir qual regra mais gera escalonamento humano e comprovar rastreabilidade em auditorias.
+These six fields allow tracking regressions when switching models, measuring which rule generates the most human escalation, and proving traceability during audits.
 
-## Checklist arquitetural para colocar agentes em produção
+## Architectural Checklist for Productionizing Agents
 
-Antes de promover um fluxo com LLM para tráfego real, valide seis critérios:
+Before promoting an LLM flow to real traffic, validate six criteria:
 
-1. **Autoridade delimitada:** classifique cada etapa como assistência ou autonomia, listando ações proibidas sem revisão humana.
-2. **Contrato sem autoclassificação:** `BaseModel` contém apenas dados e `source_span`, nunca confiança gerada pelo LLM.
-3. **Evidência normalizada:** valide `source_span` após normalizar whitespace e execute somas em `Decimal`.
-4. **Orçamento de retries:** injete `ValidationError`, limite a 2 tentativas e envie falhas persistentes para fila de exceção.
-5. **Calibração externa ativa:** roteie aprovação automática via `logprobs` calibrados contra base rotulada.
-6. **Trilha de auditoria síncrona:** grave o registro de 6 campos antes de qualquer chamada transacional a ERPs ou APIs.
+1. **Scoped Authority:** Classify each step as assistance or autonomy, listing prohibited actions without human review.
+2. **Contract Without Self-Classification:** `BaseModel` contains only data and `source_span`, never confidence generated by the LLM.
+3. **Normalized Evidence:** Validate `source_span` after normalizing whitespace and execute sums using `Decimal`.
+4. **Retry Budget:** Inject `ValidationError`, limit to 2 attempts, and send persistent failures to the exception queue.
+5. **Active External Calibration:** Route automatic approval via `logprobs` calibrated against a labeled base.
+6. **Synchronous Audit Trail:** Log 6 fields before any transactional call to ERP systems or APIs.
 
-## 📚 Referências e Leituras Recomendadas
+## 📚 References and Recommended Reading
 
 - [Building for two complementary modes of AI work — MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/)
 - [Rethinking governance for AI at scale — MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/)
