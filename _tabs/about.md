@@ -40,9 +40,9 @@ order: 4
 
 ### Resumo Executivo & Consultoria B2B
 
-Consultor de TI e especialista com mais de 30 anos de vivência em ambientes de missão crítica no setor corporativo e governamental. Atuo no desenvolvimento de **arquiteturas sob medida**, **automação inteligente de fluxos operacionais** e integração de **inteligência artificial aplicada a dados privados**.
+Consultor de TI e especialista em ambientes de missão crítica, infraestrutura Linux corporativa e arquitetura de dados. Atuo no desenvolvimento de **arquiteturas sob medida**, **automação inteligente de fluxos operacionais** e integração de **inteligência artificial aplicada a dados privados**.
 
-Projeto e implanto ecossistemas de **IA Privada On-Premise** (Ollama, Open WebUI, Agentes Autônomos) e orquestração de fluxos determinísticos com **n8n em Docker** e **Python**, com total conformidade à **LGPD/GDPR**, soberania de dados e foco na redução de custos de infraestrutura.
+Projeto e implanto ecossistemas de **IA Privada On-Premise** (`llama.cpp`, Hybrid FastAPI Gateways, RAG e Agentes Autônomos) e orquestração de fluxos determinísticos com **n8n em Docker** e **Python**, com total conformidade à **LGPD/GDPR**, soberania de dados e foco na redução de custos de infraestrutura.
 
 ---
 
