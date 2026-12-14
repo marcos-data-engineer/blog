@@ -1,61 +1,46 @@
-# Blog de Arquitetura de Dados e Inteligência Artificial 🧠⚙️
+# Data Architecture & AI Insights — Technical Blog 🧠⚙️
 
-Repositório do blog de arquitetura de dados e inteligência artificial, publicado em [marcos-data-engineer.github.io/blog](https://marcos-data-engineer.github.io/blog).
+Repository for the **Data Architecture & AI Insights** technical blog, published at [marcos-data-engineer.github.io/blog](https://marcos-data-engineer.github.io/blog/).
 
-O conteúdo aborda engenharia de dados, arquitetura, modelos de linguagem de grande porte (LLMs), inteligência artificial generativa e ferramentas modernas de desenvolvimento.
+Topics cover Data Engineering, Enterprise Linux, Private AI (`llama.cpp`), B2B workflow automation (`n8n`, Docker, Python RPA), and modern software engineering practices.
 
-## Tecnologias
+## Technologies
 
-- **Gerador de sites estáticos:** [Jekyll](https://jekyllrb.com/)
-- **Tema:** [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)
-- **Publicação e CI/CD:** GitHub Pages, automatizado por GitHub Actions.
+- **Static Site Generator:** [Jekyll](https://jekyllrb.com/)
+- **Theme:** [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)
+- **Hosting & CI/CD:** GitHub Pages automated via GitHub Actions.
 
-## Recursos
+## Features
 
-- Otimização para mecanismos de busca com `jekyll-seo-tag` e `jekyll-sitemap`.
-- Comentários por meio do Utterances, usando discussões do GitHub.
-- Apoio ao projeto via LivePix.
-- Dados estruturados Schema.org para artigos, autoria e organização.
-- RSS, busca e navegação por categorias e tags.
+- SEO optimization with `jekyll-seo-tag` and `jekyll-sitemap`.
+- GitHub-backed comments via Utterances.
+- `Schema.org` structured data for articles, author, and organization.
+- RSS feed, client-side search, and category/tag navigation.
 
-## Estrutura do repositório
+## Repository Structure
 
-- `_posts/`: artigos em Markdown.
-- `_data/`: configurações de idioma, contato e compartilhamento.
-- `_includes/`: componentes HTML reutilizáveis e metadados estruturados.
-- `_layouts/`: modelos de páginas e artigos.
-- `_tabs/`: páginas de navegação do site.
-- `assets/`: imagens, ícones, folhas de estilo e scripts.
-- `_config.yml`: configuração principal do Jekyll.
+- `_posts/`: Markdown articles.
+- `_data/`: Language, contact, and sharing settings.
+- `_includes/`: Reusable HTML components and structured metadata.
+- `_layouts/`: Page and post templates.
+- `_tabs/`: Site navigation pages.
+- `assets/`: Images, icons, stylesheets, and scripts.
+- `_config.yml`: Main Jekyll configuration.
 
-## Executar localmente
+## Run Locally
 
-Requisitos: Ruby, Bundler, Node.js e npm.
+Requirements: Ruby, Bundler, Node.js, and `npm`.
 
-1. Instale as dependências Ruby:
+```bash
+bundle install
+npm install
+bundle exec jekyll serve
+```
 
-   ```bash
-   bundle install
-   ```
+Open `http://localhost:4000/blog/`. Run `npm run build` before starting Jekyll if you modify JavaScript assets.
 
-2. Instale as dependências JavaScript:
+## Author
 
-   ```bash
-   npm install
-   ```
+Created and maintained by **Marcos Vasconcellos de Andrade** in Brasília, Brazil.
 
-3. Inicie o site:
-
-   ```bash
-   bundle exec jekyll serve
-   ```
-
-4. Acesse <http://localhost:4000/blog/>.
-
-Para compilar os recursos JavaScript, execute `npm run build` antes de iniciar o Jekyll.
-
-## Autoria
-
-Projeto criado e mantido por Marcos Vasconcellos de Andrade, em Brasília, Brasil. O conteúdo reflete estudos e experiências práticas em arquitetura de dados, infraestrutura, inteligência artificial generativa, agentes autônomos e ferramentas modernas de desenvolvimento.
-
-> A URL pública e o caminho-base são definidos em `_config.yml`. Mantenha-os alinhados ao domínio configurado no GitHub Pages para evitar URLs canônicas e sitemaps apontando para endereços diferentes.
+> Public URL and baseurl are configured in `_config.yml`. Keep them aligned with the GitHub Pages domain so canonical URLs and sitemaps remain consistent.
