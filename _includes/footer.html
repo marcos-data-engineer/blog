@@ -1,44 +1,54 @@
 <footer id="site-footer" class="site-footer">
   <div class="container text-muted d-flex justify-content-center align-items-center text-center">
-    <p class="mb-0">© {{ site.time | date: "%Y" }} <a href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">Arquitetura de Dados & IA</a>. Todos os direitos reservados.</p>
+    <p class="mb-0">© {{ site.time | date: "%Y" }} <a href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">Data Architecture &amp; AI Insights</a>. All rights reserved.</p>
   </div>
 </footer>
 
-<!-- Google Translate Integration -->
+<!-- Google Translate Integration & Responsive Menu -->
 <div id="google_translate_element" style="display: none;"></div>
 <script>
   if (window.location.hostname.indexOf('translate.goog') !== -1) {
     window.location.replace('https://marcos-data-engineer.github.io' + window.location.pathname);
   }
 
+  function togglePfMenu() {
+    var nav = document.getElementById('pf-nav');
+    var btn = document.getElementById('pf-hamburger');
+    if (!nav || !btn) return;
+    var isOpen = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    var icon = btn.querySelector('i');
+    if (icon) {
+      icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+    }
+  }
+
   function googleTranslateElementInit() {
     new google.translate.TranslateElement({
-      pageLanguage: 'pt',
-      includedLanguages: 'pt,en,es',
+      pageLanguage: 'en',
+      includedLanguages: 'en,pt,es,fr,de,it',
       autoDisplay: false
     }, 'google_translate_element');
   }
 
   function setLanguageCookie(lang) {
-    var isPt = (lang === 'pt');
-    var host = window.location.hostname;
-    if (isPt) {
-      /* Deletar cookie googtrans em todos os escopos possíveis */
+    var isEn = (lang === 'en');
+    if (isEn) {
+      /* Clear googtrans cookie across all possible scopes */
       document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
       document.cookie = 'googtrans=; path=/blog; expires=Thu, 01 Jan 1970 00:00:00 GMT';
       document.cookie = 'googtrans=; domain=.github.io; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
       document.cookie = 'googtrans=; domain=.marcos-data-engineer.github.io; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
       document.cookie = 'googtrans=; domain=.marcos-data-engineer.github.io; path=/blog; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      /* Resetar combo do Google Translate para PT e disparar eventos */
       var select = document.querySelector('.goog-te-combo');
       if (select) {
-        select.value = 'pt';
+        select.value = 'en';
         select.dispatchEvent(new Event('change', { bubbles: true }));
         select.dispatchEvent(new Event('input', { bubbles: true }));
       }
       return;
     }
-    var val = '/pt/' + lang;
+    var val = '/en/' + lang;
     document.cookie = 'googtrans=' + val + '; path=/';
   }
 
@@ -56,7 +66,12 @@
     setLanguageCookie(targetLang);
     updateActiveLangBtn(targetLang);
 
-    if (targetLang === 'pt') {
+    var nav = document.getElementById('pf-nav');
+    if (nav && nav.classList.contains('open')) {
+      togglePfMenu();
+    }
+
+    if (targetLang === 'en') {
       window.location.reload();
       return;
     }
@@ -79,10 +94,14 @@
       return match ? decodeURIComponent(match[2]) : '';
     }
     var currentCookie = getCookie('googtrans');
-    var activeLang = 'pt';
-    if (currentCookie.indexOf('/en') !== -1) activeLang = 'en';
-    else if (currentCookie.indexOf('/es') !== -1) activeLang = 'es';
-
+    var activeLang = 'en';
+    var supported = ['pt', 'es', 'fr', 'de', 'it'];
+    for (var i = 0; i < supported.length; i++) {
+      if (currentCookie.indexOf('/' + supported[i]) !== -1) {
+        activeLang = supported[i];
+        break;
+      }
+    }
     updateActiveLangBtn(activeLang);
   })();
 </script>

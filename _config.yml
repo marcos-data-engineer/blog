@@ -11,7 +11,7 @@ plugins:
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
-lang: pt-BR
+lang: en
 
 # Change to your timezone › https://kevinnovak.github.io/Time-Zone-Picker
 timezone: America/Sao_Paulo
@@ -19,11 +19,11 @@ timezone: America/Sao_Paulo
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: Arquitetura de Dados & IA
+title: Data Architecture & AI Insights
 
-tagline: Soluções Autônomas, Engenharia de Dados & IA Corporativa
+tagline: Autonomous Solutions, Data Engineering & Corporate AI
 
-description: "Consultoria em TI, infraestrutura Linux, automação inteligente com n8n/Python e ecossistemas de IA Privada em conformidade com a LGPD."
+description: "Data Architecture, Linux infrastructure, intelligent automation with n8n/Python, and private AI ecosystems compliant with data protection regulations."
 
 # Fill in the protocol & hostname for your site.
 # e.g. 'https://username.github.io', note that it does not end with a '/'.
