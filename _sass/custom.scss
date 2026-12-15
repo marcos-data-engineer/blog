@@ -997,6 +997,9 @@ main[aria-label="Main Content"],
   flex-shrink: 0;
 }
 
+.pf-flag-wrap, #pf-current-flag { display: inline-flex; align-items: center; line-height: 1; flex-shrink: 0; }
+.pf-flag-icon { display: inline-block; width: 16px !important; height: 12px !important; min-width: 16px; max-width: 16px; border-radius: 2px; flex-shrink: 0; vertical-align: middle; }
+
 .pf-lang-switch {
   display: inline-flex;
   align-items: center;
@@ -1023,7 +1026,8 @@ main[aria-label="Main Content"],
   transition: color 0.15s ease;
   min-width: 1.4rem;
   text-align: center;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
 }
 
 .pf-lang-btn:hover {
