@@ -72,15 +72,21 @@
   });
 
   function updateActiveLangUI(targetLang) {
+    const PF_FLAGS = {
+      en: '<svg width="16" height="12" viewBox="0 0 16 12" class="pf-flag-icon" aria-hidden="true"><rect width="16" height="12" fill="#002868"/><path d="M0 0h16v12H0z" fill="#bf0a30"/></svg>',
+      pt: '<svg width="16" height="12" viewBox="0 0 16 12" class="pf-flag-icon" aria-hidden="true"><rect width="16" height="12" fill="#009c3b"/><path d="M8 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="#ffdf00"/></svg>',
+      es: '<svg width="16" height="12" viewBox="0 0 16 12" class="pf-flag-icon" aria-hidden="true"><rect width="16" height="4" fill="#aa151b"/><rect y="4" width="16" height="4" fill="#f1bf00"/><rect y="8" width="16" height="4" fill="#aa151b"/></svg>',
+      fr: '<svg width="16" height="12" viewBox="0 0 16 12" class="pf-flag-icon" aria-hidden="true"><rect width="5.33" height="12" fill="#0055a4"/><rect x="5.33" width="5.33" height="12" fill="#ffffff"/><rect x="10.66" width="5.33" height="12" fill="#ef4135"/></svg>',
+      de: '<svg width="16" height="12" viewBox="0 0 16 12" class="pf-flag-icon" aria-hidden="true"><rect width="16" height="4" fill="#000"/><rect y="4" width="16" height="4" fill="#d00"/><rect y="8" width="16" height="4" fill="#ffce00"/></svg>',
+      it: '<svg width="16" height="12" viewBox="0 0 16 12" class="pf-flag-icon" aria-hidden="true"><rect width="5.33" height="12" fill="#009246"/><rect x="5.33" width="5.33" height="12" fill="#fff"/><rect x="10.66" width="5.33" height="12" fill="#ce2b37"/></svg>'
+    };
     var code = (targetLang || 'en').toUpperCase();
     var label = document.getElementById('pf-lang-current');
     if (label) label.textContent = code;
+    var flag = document.getElementById('pf-current-flag');
+    if (flag) flag.innerHTML = PF_FLAGS[targetLang] || PF_FLAGS.en;
     document.querySelectorAll('.pf-lang-option').forEach(function(b) {
-      if (b.getAttribute('data-lang') === targetLang) {
-        b.classList.add('active');
-      } else {
-        b.classList.remove('active');
-      }
+      b.classList.toggle('active', b.getAttribute('data-lang') === targetLang);
     });
   }
 
