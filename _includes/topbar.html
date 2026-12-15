@@ -1,41 +1,25 @@
 <!-- The Top Bar -->
 
 <header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
-  <div
-    id="topbar"
-    class="d-flex flex-column h-100"
-  >
-    <div class="pf-topbar-row1">
-      <a class="pf-brand notranslate" translate="no" href="{{ '/' | relative_url }}">
-        <span class="pf-brand-prompt notranslate">&gt;_</span> marcos<span class="pf-brand-accent">.blog</span>
-      </a>
-      <nav class="pf-nav" id="pf-nav" aria-label="Main menu">
-        <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}class="active"{% endif %}>Articles</a>
-        <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>About</a>
-        <a class="pf-nav-cta" href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="pf-nav-cta" href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener">GitHub</a>
-        <a class="pf-nav-cta" href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio</a>
-      </nav>
-    </div>
-    <div class="pf-topbar-row2">
-      <div class="pf-lang-switch notranslate" translate="no" aria-label="Language selector">
-        <button type="button" class="pf-lang-btn active" data-lang="en" onclick="translatePage('en')" title="English">🇺🇸 EN</button>
-        <span class="pf-lang-divider" aria-hidden="true">|</span>
-        <button type="button" class="pf-lang-btn" data-lang="pt" onclick="translatePage('pt')" title="Português (Brasil)">🇧🇷 PT</button>
-        <span class="pf-lang-divider" aria-hidden="true">|</span>
-        <button type="button" class="pf-lang-btn" data-lang="es" onclick="translatePage('es')" title="Español">🇪🇸 ES</button>
-        <span class="pf-lang-divider" aria-hidden="true">|</span>
-        <button type="button" class="pf-lang-btn" data-lang="fr" onclick="translatePage('fr')" title="Français">🇫🇷 FR</button>
-        <span class="pf-lang-divider" aria-hidden="true">|</span>
-        <button type="button" class="pf-lang-btn" data-lang="de" onclick="translatePage('de')" title="Deutsch">🇩🇪 DE</button>
-        <span class="pf-lang-divider" aria-hidden="true">|</span>
-        <button type="button" class="pf-lang-btn" data-lang="it" onclick="translatePage('it')" title="Italiano">🇮🇹 IT</button>
-      </div>
+  <div id="topbar" class="pf-topbar-inner">
+    <a class="pf-brand notranslate" translate="no" href="{{ '/' | relative_url }}">
+      <span class="pf-brand-prompt notranslate">&gt;_</span> marcos<span class="pf-brand-accent">.blog</span>
+    </a>
+
+    <nav class="pf-nav" id="pf-nav" aria-label="Main menu">
+      <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}class="active"{% endif %}>Articles</a>
+      <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>About</a>
+      <a href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio</a>
+      <a class="pf-nav-social" href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+      <a class="pf-nav-social" href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i><span>GitHub</span></a>
+    </nav>
+
+    <div class="pf-topbar-actions">
       <div class="pf-search-slot d-flex align-items-center">
         <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
           <i class="fas fa-search fa-fw"></i>
         </button>
-        <search id="search" class="align-items-center ms-2 ms-lg-0">
+        <search id="search" class="align-items-center">
           <i class="fas fa-search fa-fw"></i>
           <input
             class="form-control"
@@ -50,55 +34,67 @@
           {{- site.data.locales[include.lang].search.cancel -}}
         </button>
       </div>
+
+      <div class="pf-lang-dropdown notranslate" id="pf-lang-dropdown" translate="no">
+        <button
+          type="button"
+          class="pf-lang-trigger"
+          id="pf-lang-trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Select language"
+          onclick="toggleLangDropdown(event)"
+        >
+          <span id="pf-lang-current">EN</span> <span class="pf-lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="pf-lang-menu" role="menu" aria-label="Language options">
+          <button type="button" class="pf-lang-option active" data-lang="en" role="menuitem" onclick="translatePage('en')">🇺🇸 EN</button>
+          <button type="button" class="pf-lang-option" data-lang="pt" role="menuitem" onclick="translatePage('pt')">🇧🇷 PT</button>
+          <button type="button" class="pf-lang-option" data-lang="es" role="menuitem" onclick="translatePage('es')">🇪🇸 ES</button>
+          <button type="button" class="pf-lang-option" data-lang="fr" role="menuitem" onclick="translatePage('fr')">🇫🇷 FR</button>
+          <button type="button" class="pf-lang-option" data-lang="de" role="menuitem" onclick="translatePage('de')">🇩🇪 DE</button>
+          <button type="button" class="pf-lang-option" data-lang="it" role="menuitem" onclick="translatePage('it')">🇮🇹 IT</button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="pf-mobile-toggle"
+        id="pf-mobile-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="pf-mobile-drawer"
+        onclick="togglePfMenu()"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
     </div>
 
     <nav id="breadcrumb" aria-label="Breadcrumb">
       {% assign paths = page.url | split: '/' %}
-
       {% if paths.size == 0 or page.layout == 'home' %}
-        <!-- index page -->
         <span>{{ site.data.locales[include.lang].tabs.home | capitalize }}</span>
-
       {% else %}
         {% for item in paths %}
           {% if forloop.first %}
-            <span>
-              <a href="{{ '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs.home | capitalize -}}
-              </a>
-            </span>
-
+            <span><a href="{{ '/' | relative_url }}">{{- site.data.locales[include.lang].tabs.home | capitalize -}}</a></span>
           {% elsif forloop.last %}
-            {% if page.collection == 'tabs' %}
-              <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
-            {% else %}
-              <span>{{ page.title }}</span>
-            {% endif %}
-
-          {% elsif page.layout == 'category' or page.layout == 'tag' %}
-            <span>
-              <a href="{{ item | append: '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs[item] | default: page.title -}}
-              </a>
-            </span>
+            <span>{{ page.title }}</span>
           {% endif %}
         {% endfor %}
       {% endif %}
     </nav>
-    <!-- endof #breadcrumb -->
-
-
-    
 
     <div id="topbar-title">
-      {% if page.layout == 'home' %}
-        {{- site.data.locales[include.lang].title | default: site.title -}}
-      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
-        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
-        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
-      {% else %}
-        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
-      {% endif %}
+      {{- site.data.locales[include.lang].title | default: site.title -}}
     </div>
   </div>
+
+  <nav class="pf-mobile-drawer" id="pf-mobile-drawer" aria-label="Mobile menu">
+    <a href="{{ '/' | relative_url }}" {% if page.layout == 'home' %}class="active"{% endif %}>Articles</a>
+    <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about/' %}class="active"{% endif %}>About</a>
+    <a href="https://marcos-data-engineer.github.io/dataengineer.github.io/" target="_blank" rel="noopener">Portfolio</a>
+    <a href="https://linkedin.com/in/marcos-data-engineer" target="_blank" rel="noopener"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+    <a href="https://github.com/marcos-data-engineer" target="_blank" rel="noopener"><i class="fab fa-github me-2"></i>GitHub</a>
+  </nav>
 </header>
