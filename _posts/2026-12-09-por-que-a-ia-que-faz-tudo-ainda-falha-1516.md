@@ -44,7 +44,7 @@ However, during the first promotional peak, the losses appear in cascade:
 
 - The assistant combines two old rules and promises a discount that no longer exists.
 - In a complex exchange, it provides an incorrect delivery timeframe for another region.
-- Since every message triggers the most expensive model available in the cloud-loading the entire customer history with every response-the monthly technology bill triples without warning.
+- Since every message triggers the most expensive model available in the cloud (loading the entire customer history with every response), the monthly technology bill triples without warning.
 - Worse: the team only discovers the problem when the finance or legal department receives a formal complaint.
 
 The failure didn't happen because the AI "got stupid" overnight. It happened because there was no clear separation between **thinking**, **executing**, and **validating**. Without security boundaries and well-defined roles, a small interpretation error transforms into direct financial impact and brand damage.
@@ -79,7 +79,7 @@ flowchart TD
 
 In practice, this hybrid architecture functions like a well-designed corporate service line:
 
-- **At the front line (routine and volume):** fast, compact, and economical models-often running on the company's own infrastructure-handle initial triage, classify tickets, extract fields from documents, and execute repetitive tasks with near-zero cost and maximum privacy.
+- **At the front line (routine and volume):** fast, compact, and economical models (often running on the company's own infrastructure) handle initial triage, classify tickets, extract fields from documents, and execute repetitive tasks with near-zero cost and maximum privacy.
 - **At the strategic layer (decision and creation):** advanced cloud models come into play only when there is real ambiguity, delicate negotiation, deep analysis of long documents, or high value-added writing.
 - **At the exit point (governance and trust):** objective business rules automatically verify values, deadlines, and permissions. And whenever an action involves money, contracts, or sensitive communication, a simple human approval in one click acts as the operation's handbrake.
 
@@ -93,4 +93,4 @@ Before approving the next budget or renewing artificial intelligence contracts, 
 2. **Where is the operational brake?** If the AI gets a value, deadline, or commercial policy wrong today, is there an automatic lock or human approval before the client is impacted?
 3. **Does the bill multiply by ten?** A pilot project that costs a few dollars per day can turn into a heavy invoice when rolled out to the entire team and entire client base.
 
-Artificial intelligence that generates lasting competitive advantage is not the loudest, nor is it the one that promises to replace the entire company with a single button. It is the one that fits disciplines into the business architecture-combining speed, predictable cost, privacy, and human control exactly where every decision matters.
+Artificial intelligence that generates lasting competitive advantage is not the loudest, nor is it the one that promises to replace the entire company with a single button. It is the one that fits discipline into the business architecture, combining speed, predictable cost, privacy, and human control exactly where every decision matters.

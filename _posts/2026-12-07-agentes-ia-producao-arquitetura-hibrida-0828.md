@@ -62,7 +62,6 @@ class ExtractedInvoice(BaseModel):
 
 def normalize_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
-```
 
 def extract_with_retry(
     raw_pdf_text: str,
@@ -111,6 +110,7 @@ def route_invoice(
     if calibrated_confidence < 0.92:
         return "HITL_REVIEW"
     return "APPROVE"
+```
 
 The control operates on three barriers before any production write:
 
@@ -174,7 +174,7 @@ Before promoting an LLM flow to real traffic, validate six criteria:
 5. **Active External Calibration:** Route automatic approval via `logprobs` calibrated against a labeled base.
 6. **Synchronous Audit Trail:** Log 6 fields before any transactional call to ERP systems or APIs.
 
-## 📚 References and Recommended Reading
+## References and Recommended Reading
 
 - [Building for two complementary modes of AI work - MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/)
 - [Rethinking governance for AI at scale - MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/)

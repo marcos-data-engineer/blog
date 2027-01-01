@@ -30,7 +30,7 @@ When an agent returns free text in Markdown or JSON without a rigid schema, the 
 2. **Plausible Hallucination:** the model fills in a convincing value for a field that did not exist in the original document.
 3. **Poorly Calibrated Human Review:** without objective confidence metrics or cut-off rules, the team over-reviews trivial items and misses critical ones.
 
-As *MIT Technology Review* highlights in its article on AI governance at scale (*Rethinking governance for AI at scale*), effective operational controls are not added as a patch after deployment-they must be born into the architecture's blueprint.
+As *MIT Technology Review* highlights in its article on AI governance at scale (*Rethinking governance for AI at scale*), effective operational controls are not added as a patch after deployment: they must be born into the architecture's blueprint.
 
 ## Minimum End-to-End Architecture
 
@@ -122,7 +122,7 @@ No hybrid architecture is free. Before putting a HITL flow into production, moni
 
 Building reliable AI systems does not require waiting for perfect models. It requires treating the LLM as a probabilistic component surrounded by typed contracts (`Structured Outputs`), business invariants in deterministic code, and human intervention concentrated only where the error has real cost.
 
-When this division is clear from the architecture design, automation gains scale without losing governance-and every correction made by a human in the exception queue becomes structured data to harden the rules and improve the pipeline in the next cycle.
+When this division is clear from the architecture design, automation gains scale without losing governance, and every correction made by a human in the exception queue becomes structured data to harden the rules and improve the pipeline in the next cycle.
 
 ---
 
