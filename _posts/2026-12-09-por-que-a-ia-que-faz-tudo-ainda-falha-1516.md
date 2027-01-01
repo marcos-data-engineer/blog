@@ -6,8 +6,6 @@ categories: [Artificial Intelligence, Strategy & Business]
 tags: [ai, strategy, hybrid-architecture, management, productivity]
 description: "Why betting on a single generalist AI generates unpredictable costs and production errors-and how companies win with specialized models."
 published: true
-hidden: true
-sitemap: false
 mermaid: true
 image:
   path: /assets/img/posts/por-que-a-ia-que-faz-tudo-ainda-falha/cover.jpg

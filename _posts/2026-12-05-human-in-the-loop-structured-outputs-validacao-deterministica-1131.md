@@ -12,8 +12,6 @@ image:
   path: /assets/img/posts/human-in-the-loop-structured-outputs-validacao-deterministica/cover.jpg
   alt: "Human-in-the-Loop in Practice: Structured Outputs and Rules"
 published: true
-hidden: true
-sitemap: false
 ---
 
 <p class="text-center text-muted mb-4"><small><em>Cover Image: Human-in-the-Loop in Practice: Structured Outputs and Rules. (Credit: <a href="{{ '/assets/img/posts/human-in-the-loop-structured-outputs-validacao-deterministica/cover.jpg' | relative_url }}" target="_blank" rel="noopener">Pollinations.ai (AI-generated image)</a>)</em></small></p>

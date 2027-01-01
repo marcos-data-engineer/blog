@@ -7,8 +7,6 @@ tags: [data-engineering, ai-agents, hybrid-architecture, deterministic-validatio
 description: "How to design AI agents in production by separating probabilistic extraction, Pydantic contracts, external confidence via logprobs, and governance."
 author: marcos
 published: true
-hidden: true
-sitemap: false
 mermaid: true
 image:
   path: /assets/img/posts/agentes-ia-producao-arquitetura-hibrida/cover.jpg
