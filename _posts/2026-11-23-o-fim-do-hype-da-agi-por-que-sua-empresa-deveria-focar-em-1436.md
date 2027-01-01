@@ -24,7 +24,7 @@ published: false
 
 ## Market Context and the Real Pain Points of Companies
 
-In today's corporate landscape, Artificial Intelligence (AI) is undoubtedly one of the most debated topics in boardrooms. However, amidst this fervor, there is a real danger: the relentless pursuit of "Artificial General Intelligence" (AGI)—the idea of an AI that can perform any human intellectual task—has diverted the focus and resources of many companies. This technological utopia, while fascinating, often results in expensive projects with significant security and privacy risks, and which fail to deliver tangible and scalable business value in the short and medium term.
+In today's corporate landscape, Artificial Intelligence (AI) is undoubtedly one of the most debated topics in boardrooms. However, amidst this fervor, there is a real danger: the relentless pursuit of "Artificial General Intelligence" (AGI)-the idea of an AI that can perform any human intellectual task-has diverted the focus and resources of many companies. This technological utopia, while fascinating, often results in expensive projects with significant security and privacy risks, and which fail to deliver tangible and scalable business value in the short and medium term.
 
 As a specialist in Linux infrastructure, process automation, and data engineering, I see daily the frustration of leaders who invest heavily in "magic" AI solutions, only to encounter complex, unpredictable systems that do not integrate with the company's operational reality. The pain is palpable: blown budgets, exposed sensitive data, and the inability to demonstrate a clear Return on Investment (ROI). The promise of AGI, with its omnipotent capability, may sound tempting, but it ignores the pragmatic needs of a business: process optimization, cost reduction, ensuring security, and compliance with the LGPD (General Data Protection Law).
 
@@ -93,7 +93,7 @@ As leaders and decision-makers, it is crucial to go beyond flashy promises and f
 
 My experience in Linux Infrastructure, Process Automation, and Data Engineering allows me to guide companies on this journey, transforming AI potential into tangible results. Don't be led by the hype; build your company's future with intelligence, strategy, and value engineering.
 
-*Article written by Marcos Vasconcellos de Andrade — Specialist in Linux Infrastructure, Process Automation, and Data Engineering.*
+*Article written by Marcos Vasconcellos de Andrade - Specialist in Linux Infrastructure, Process Automation, and Data Engineering.*
 
 ## 📚 References and Recommended Reading
 - [Intelligence is Free, Now What? <br> Data Systems for, of, and by Agents](http://bair.berkeley.edu/blog/2026/07/07/intelligence-is-free-now-what/)

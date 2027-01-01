@@ -66,9 +66,9 @@ figcaption {
 </style>
 
 > “The real question is not whether machines think, but whether humans think.”
-> — *B. F. Skinner*
+> - *B. F. Skinner*
 
-The **history of artificial intelligence** is one of humanity's most fascinating journeys—a field that combines science, philosophy, and imagination.
+The **history of artificial intelligence** is one of humanity's most fascinating journeys-a field that combines science, philosophy, and imagination.
 It begins long before modern computers, with thinkers and writers who dared to imagine machines capable of thought.
 
 ---
@@ -133,18 +133,18 @@ Long before the first computers, human imagination already conceived of artifici
 </div>
 <figcaption>
 Talos, the bronze automaton from Greek mythology.
-Credit: 4lkna — <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Flickr.
+Credit: 4lkna - <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Flickr.
 </figcaption>
 </figure>
 
-* **The dream of a thinking machine:** In the 17th century, thinkers like Gottfried Wilhelm Leibniz imagined a "universal language" that would allow for the calculation of any problem's solution. Leibniz's calculating machine was one of the first mechanical devices capable of automatically performing the four arithmetic operations—addition, subtraction, multiplication, and division—through an ingenious stepped drum. It was an important step toward the idea that machines could perform reasoning previously exclusive to humans.
+* **The dream of a thinking machine:** In the 17th century, thinkers like Gottfried Wilhelm Leibniz imagined a "universal language" that would allow for the calculation of any problem's solution. Leibniz's calculating machine was one of the first mechanical devices capable of automatically performing the four arithmetic operations-addition, subtraction, multiplication, and division-through an ingenious stepped drum. It was an important step toward the idea that machines could perform reasoning previously exclusive to humans.
 
 <figure>
 <a href="https://commons.wikimedia.org/wiki/File:Rechenmaschine_von_Leibniz_(Nachbau)_07.jpg">
 <img width="512" alt="Replica of Leibniz's calculating machine" src="{{ '/assets/img/posts/history-of-ai/leibniz.jpg' | relative_url | remove_first: site.baseurl }}">
 </a>
 <figcaption>
-Leibniz's calculating machine — CC BY-SA 4.0, via Wikimedia Commons.
+Leibniz's calculating machine - CC BY-SA 4.0, via Wikimedia Commons.
 </figcaption>
 </figure>
 
@@ -163,7 +163,7 @@ In the article *Computing Machinery and Intelligence*, Turing proposed the famou
 <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg">
 <img src="{{ '/assets/img/posts/history-of-ai/turing.jpg' | relative_url | remove_first: site.baseurl }}" width="300" alt="Alan Turing as a youth">
 </a>
-<figcaption>Alan Turing — public domain, via Wikimedia Commons.</figcaption>
+<figcaption>Alan Turing - public domain, via Wikimedia Commons.</figcaption>
 </figure>
 
 ---
@@ -199,7 +199,7 @@ _Portrait of Professor John McCarthy (1927–2011) at Stanford University in 200
 
 > “<i>The Dartmouth Conference not only coined the term 'artificial intelligence'; it unified an entire field of study. It was like a mythical Big Bang of AI: everything we know about machine learning, neural networks, and deep learning traces back to that summer in New Hampshire.</i>”
 <cite style="display: block; text-align: right; font-size: 0.9em; color: #94a3b8; margin-top: 5px;">
-  — <a href="https://spectrum.ieee.org/dartmouth-ai-workshop" target="_blank">IEEE Spectrum</a>
+  - <a href="https://spectrum.ieee.org/dartmouth-ai-workshop" target="_blank">IEEE Spectrum</a>
 </cite>
 
 ---
@@ -229,7 +229,7 @@ In **1966**, Joseph Weizenbaum developed **ELIZA**, one of the first chatbots. A
   </a>
   <figcaption style="text-align: center; font-size: 0.9em; color: #94a3b8; margin-top: 5px;">
     Artificial intelligence faced funding cuts and lost global interest.
-    <br>Illustrative image by John Ferguson — public domain, via Wikimedia Commons.
+    <br>Illustrative image by John Ferguson - public domain, via Wikimedia Commons.
   </figcaption>
 </figure>
 
@@ -245,11 +245,11 @@ The main funding cut occurred in **1973**, following the publication of the **Li
 
 ![Expert system]({{ '/assets/img/posts/history-of-ai/expert-system.jpg' | relative_url | remove_first: site.baseurl }})
 
-_Visual representation of an expert system—technology that marked the return of AI in the 1980s, before the second AI winter. Credit: Christophe Roche, CC BY-SA 4.0._
+_Visual representation of an expert system-technology that marked the return of AI in the 1980s, before the second AI winter. Credit: Christophe Roche, CC BY-SA 4.0._
 
 Despite the crisis, research continued in more practical applications. The **silent resurgence** was driven by the commercialization of **expert systems**.
 
-These systems gained traction in the early **1980s** and represented the knowledge of specialists—such as doctors and engineers—through thousands of logical rules. They were expensive, but they demonstrated value in specific domains.
+These systems gained traction in the early **1980s** and represented the knowledge of specialists-such as doctors and engineers-through thousands of logical rules. They were expensive, but they demonstrated value in specific domains.
 
 * **Key milestone:** the **MYCIN** system, developed starting in 1972 and popularized in the 1980s, aided in diagnosing blood infections and demonstrated the practical value of AI. American and Japanese companies invested billions in expert systems to increase productivity.
 
@@ -264,7 +264,7 @@ A second wave of resurgence came with the new focus on **machine learning**. Res
 ![Artificial Neuron]({{ '/assets/img/posts/history-of-ai/artificial-neuron.jpg' | relative_url | remove_first: site.baseurl }})
 
 <figcaption style="text-align: center; font-size: 0.88rem; color: #94a3b8; margin: 0.5rem auto 1.5rem auto;">
-  Diagram of an artificial neuron (perceptron model). Credit: Chrislb — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons.
+  Diagram of an artificial neuron (perceptron model). Credit: Chrislb - <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons.
 </figcaption>
 
 
@@ -277,12 +277,12 @@ It was the first time a machine surpassed a human in a complex cognitive domain.
 
 ![Deep Blue]({{ '/assets/img/posts/history-of-ai/deep-blue.jpg' | relative_url | remove_first: site.baseurl }})
 
-_IBM Deep Blue Supercomputer (1997). Credit: IBM — public domain._
+_IBM Deep Blue Supercomputer (1997). Credit: IBM - public domain._
 
 
 ---
 
-## 💬 2011: IBM Watson — The Dawn of Cognitive AI
+## 💬 2011: IBM Watson - The Dawn of Cognitive AI
 
 In **2011**, the **IBM Watson** system won the question-and-answer show **Jeopardy!**, surpassing human champions and demonstrating the potential of **cognitive AI**.
 Watson combined **Natural Language Processing (NLP)** and **machine learning** to understand natural language questions and provide contextual answers.
@@ -312,7 +312,7 @@ Starting in 2018, language models like **GPT**, **BERT**, and **LLaMA** paved th
 ![The era of deep learning and generative AI]({{ '/assets/img/posts/history-of-ai/deep-learning.jpg' | relative_url | remove_first: site.baseurl }})
 
 <figcaption style="text-align: center; font-size: 0.88rem; color: #94a3b8; margin: 0.5rem auto 1.5rem auto;">
-  The era of deep learning and generative AI (2012–present). Conceptual illustration: Marcos Vasconcellos de Andrade — public domain / own work.
+  The era of deep learning and generative AI (2012–present). Conceptual illustration: Marcos Vasconcellos de Andrade - public domain / own work.
 </figcaption>
 
 ### 🌐 The Three Pillars of Deep Learning
@@ -536,7 +536,7 @@ The success of deep learning resulted from the combination of the following adva
             <div class="core small"></div>
         </div>
         <div class="description-text">
-            Many cores, simpler. <br>Optimized to process repetitive tasks in parallel—a useful feature in AI training.
+            Many cores, simpler. <br>Optimized to process repetitive tasks in parallel-a useful feature in AI training.
         </div>
         <div class="core-label">Each green square represents a simpler core.</div>
     </div>
@@ -699,7 +699,7 @@ The convergence of the three pillars led to results that redefined what AI could
 
 ![NIPR GPT]({{ '/assets/img/posts/history-of-ai/nipr-gpt.jpg' | relative_url | remove_first: site.baseurl }})
 
-_NIPR GPT Demonstration. Credit: United States Air Force — public domain._
+_NIPR GPT Demonstration. Credit: United States Air Force - public domain._
 
 
 The trajectory of AI, the result of centuries of ambition, has now reached its most transformative phase: **generative AI**. Unlike previous systems, which were designed only to analyze, classify, or predict, generative models can create original content in different formats.
@@ -742,7 +742,7 @@ flowchart LR
 ![The Future of Artificial Intelligence Beyond Code]({{ '/assets/img/posts/history-of-ai/future-of-ai.jpg' | relative_url | remove_first: site.baseurl }})
 
 <figcaption style="text-align: center; font-size: 0.88rem; color: #94a3b8; margin: 0.5rem auto 1.5rem auto;">
-  The convergence of human reasoning, ethics, and the future of artificial general intelligence (AGI). Conceptual illustration: Marcos Vasconcellos de Andrade — public domain / own work.
+  The convergence of human reasoning, ethics, and the future of artificial general intelligence (AGI). Conceptual illustration: Marcos Vasconcellos de Andrade - public domain / own work.
 </figcaption>
 
 From Turing's philosophy to Asimov's ethics, from Watson's victories to the creativity of generative models, AI has traveled an extraordinary path.
@@ -773,4 +773,4 @@ The history of AI is a testament to human ambition: what seems like science fict
 
 ---
 
-*Reviewed and adapted by Marcos Vasconcellos de Andrade — Data Architecture & AI.*
+*Reviewed and adapted by Marcos Vasconcellos de Andrade - Data Architecture & AI.*

@@ -18,9 +18,9 @@ sitemap: false
 
 <p class="text-center text-muted mb-4"><small><em>Cover Image: Human-in-the-Loop in Practice: Structured Outputs and Rules. (Credit: <a href="{{ '/assets/img/posts/human-in-the-loop-structured-outputs-validacao-deterministica/cover.jpg' | relative_url }}" target="_blank" rel="noopener">Pollinations.ai (AI-generated image)</a>)</em></small></p>
 
-> "To decide how much authority to grant an AI system, first ask if having a human in the loop truly improves the outcome." — *MIT Technology Review*
+> "To decide how much authority to grant an AI system, first ask if having a human in the loop truly improves the outcome." - *MIT Technology Review*
 
-Gartner projects that artificial intelligence systems will resolve **80% of common customer service calls by 2029**, according to a recent analysis published by *MIT Technology Review*. The number is striking, but it hides the real engineering problem: the other 20%—precisely the ambiguous, financially high-risk, or out-of-standard cases—concentrate almost all the production error cost.
+Gartner projects that artificial intelligence systems will resolve **80% of common customer service calls by 2029**, according to a recent analysis published by *MIT Technology Review*. The number is striking, but it hides the real engineering problem: the other 20%-precisely the ambiguous, financially high-risk, or out-of-standard cases-concentrate almost all the production error cost.
 
 Allowing a Large Language Model (LLM) to decide alone in these scenarios generates silent failures. Conversely, requiring an analyst to review 100% of the outputs destroys the gain in scale. The architectural solution that works in production combines three complementary layers: **Structured Outputs** (data contract), **deterministic validation** (business rules in code), and **Human-in-the-Loop (HITL) by exception**.
 
@@ -32,7 +32,7 @@ When an agent returns free text in Markdown or JSON without a rigid schema, the 
 2. **Plausible Hallucination:** the model fills in a convincing value for a field that did not exist in the original document.
 3. **Poorly Calibrated Human Review:** without objective confidence metrics or cut-off rules, the team over-reviews trivial items and misses critical ones.
 
-As *MIT Technology Review* highlights in its article on AI governance at scale (*Rethinking governance for AI at scale*), effective operational controls are not added as a patch after deployment—they must be born into the architecture's blueprint.
+As *MIT Technology Review* highlights in its article on AI governance at scale (*Rethinking governance for AI at scale*), effective operational controls are not added as a patch after deployment-they must be born into the architecture's blueprint.
 
 ## Minimum End-to-End Architecture
 
@@ -124,11 +124,11 @@ No hybrid architecture is free. Before putting a HITL flow into production, moni
 
 Building reliable AI systems does not require waiting for perfect models. It requires treating the LLM as a probabilistic component surrounded by typed contracts (`Structured Outputs`), business invariants in deterministic code, and human intervention concentrated only where the error has real cost.
 
-When this division is clear from the architecture design, automation gains scale without losing governance—and every correction made by a human in the exception queue becomes structured data to harden the rules and improve the pipeline in the next cycle.
+When this division is clear from the architecture design, automation gains scale without losing governance-and every correction made by a human in the exception queue becomes structured data to harden the rules and improve the pipeline in the next cycle.
 
 ---
 
 ### References
 
-- [Building for two complementary modes of AI work — MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/)
-- [Rethinking governance for AI at scale — MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/)
+- [Building for two complementary modes of AI work - MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/)
+- [Rethinking governance for AI at scale - MIT Technology Review](https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/)

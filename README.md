@@ -1,4 +1,4 @@
-# Data Architecture & AI Insights — Technical Blog 🧠⚙️
+# Data Architecture & AI Insights - Technical Blog 🧠⚙️
 
 Repository for the **Data Architecture & AI Insights** technical blog, published at [marcos-data-engineer.github.io/blog](https://marcos-data-engineer.github.io/blog/).
 
